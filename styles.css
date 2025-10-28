@@ -1,0 +1,91 @@
+body{ 
+    background: linear-gradient(165deg, #7cddcb, #ACB6E5);
+    background-repeat: no-repeat;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    padding: 20px;
+}
+
+.board{
+    display: grid;
+    grid-template-columns: repeat(3,minmax(80px,100px));
+    grid-template-rows: repeat(3,minmax(80px,100px));
+    gap: 10px;
+    justify-content: center;
+    
+}
+.cell{
+    color: rgb(71, 70, 70);
+    font-size: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+h1{
+    margin-right:10px ;
+    font-family:cursive;
+    color: rgb(71, 70, 70);
+    text-align: center;
+}
+.cell:hover{
+    transform: scale(1.1);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    background: linear-gradient(165deg, #86f7e2, #a0b0f6);
+    color: rgb(97, 94, 94);
+}
+
+.result{
+    text-shadow: 1px 1px 2px rgb(245, 242, 242),
+  0 0 1em blue,
+  0 0 0.2em blue;
+  font-size: 30px;
+  color: rgb(48, 47, 47);
+  word-wrap: break-word;
+  max-width: 90vh;/* Keeps text within screen */
+  
+}
+/*To highlight winnig cells*/
+.win{
+
+    animation: glow 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes glow{
+    from{
+        box-shadow:  0 0 10px #5a5af8;
+    }
+
+    to{
+        box-shadow: 0 0 25px #5a5af8; 
+    }
+}
+
+@media (max-width:600px) {
+
+    h1{
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+    .board{
+        gap:8px;
+    }
+    .cell{
+
+        font-size: 40px;
+        width: 80px;
+        height: 80px;
+    }
+    .result{
+
+        font-size: 20px;
+        margin-top: 15px;
+    }
+    
+}
